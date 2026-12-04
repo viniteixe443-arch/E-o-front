@@ -1,11 +1,16 @@
-import { useState } from 'react'
-import Nomes from './components/Nomes/Nomes';
 
+import CadastroNomes from "./components/CadastroNomes/CadastroNomes";
+import CadastroObjetos from "./components/CadastroObjetos/CadastroObjetos";
+import ListaUsuarios from "./components/ListaUsurarios/ListaUsuarios";
+import PerfilUsuario from "./components/PerfilUsuario/PerfilUsuario";
 
 function App() {
     return (
     <div>
-      <Nomes />
+      <CadastroNomes />
+      <CadastroObjetos/>
+      <ListaUsuarios/>
+       <PerfilUsuario />
     </div>
   );
 }

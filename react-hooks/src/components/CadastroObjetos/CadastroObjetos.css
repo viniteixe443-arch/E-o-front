@@ -1,0 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+.estoque {
+  --fundo: #eef2f1;
+  --superficie: #ffffff;
+  --tinta: #12262b;
+  --tinta-suave: #5b6e72;
+  --linha: #d5dfdd;
+  --petroleo: #0d5c63;
+  --petroleo-escuro: #0a464c;
+  --ok: #1f8a5b;
+  --baixo: #c77d00;
+  --zerado: #b83a2e;
+  --raio: 14px;
+
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.5;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.estoque *, .estoque *::before, .estoque *::after { box-sizing: border-box; }
+
+/* Topo + resumo */
+.estoque__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+.estoque h1 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--petroleo);
+}
+.resumo { display: flex; gap: 0.75rem; margin: 0; }
+.resumo div {
+  min-width: 84px;
+  padding: 0.6rem 0.9rem;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+}
+.resumo dt { font-size: 0.8rem; color: var(--tinta-suave); }
+.resumo dd {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.resumo .resumo__alerta { border-color: var(--baixo); background: #fff6e4; }
+.resumo .resumo__alerta dd { color: var(--baixo); }
+
+/* Formulário */
+.formulario {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 8px 24px -16px rgba(13, 92, 99, 0.35);
+  transition: border-color 0.2s, background 0.2s;
+}
+.formulario--edicao { border-color: var(--petroleo); background: #f3fafa; }
+.formulario__titulo {
+  margin: 0 0 0.9rem;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.formulario__campos { display: flex; flex-wrap: wrap; gap: 1rem; }
+.campo { display: flex; flex-direction: column; gap: 0.35rem; }
+.campo span { font-size: 0.85rem; font-weight: 500; color: var(--tinta-suave); }
+.campo--nome { flex: 1 1 260px; }
+.campo--qtd { flex: 0 1 160px; }
+.campo input {
+  font: inherit;
+  padding: 0.7rem 0.85rem;
+  color: var(--tinta);
+  background: #fff;
+  border: 1.5px solid var(--linha);
+  border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.campo input::placeholder { color: #9aabae; }
+.campo input:focus {
+  outline: none;
+  border-color: var(--petroleo);
+  box-shadow: 0 0 0 4px rgba(13, 92, 99, 0.15);
+}
+.formulario__acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+
+/* Botões */
+.estoque .btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1.15rem;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.estoque .btn:active { transform: scale(0.97); }
+.estoque .btn:focus-visible,
+.estoque .passo:focus-visible {
+  outline: 3px solid rgba(13, 92, 99, 0.45);
+  outline-offset: 2px;
+}
+.btn--primario { background: var(--petroleo); color: #fff; }
+.btn--primario:hover { background: var(--petroleo-escuro); }
+.btn--fantasma { background: transparent; color: var(--tinta); border-color: var(--linha); }
+.btn--fantasma:hover { background: #e4ecea; }
+.btn--leve {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  background: transparent;
+  color: var(--petroleo);
+}
+.btn--leve:hover { background: #e1f0ef; }
+.btn--perigo { color: var(--zerado); }
+.btn--perigo:hover { background: #fbe9e6; }
+
+/* Lista */
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-left: 6px solid var(--ok);
+  border-radius: var(--raio);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.item:hover { box-shadow: 0 8px 20px -14px rgba(18, 38, 43, 0.5); }
+.item--baixo { border-left-color: var(--baixo); }
+.item--zerado { border-left-color: var(--zerado); }
+.item--editando { outline: 2px solid var(--petroleo); outline-offset: 2px; }
+
+.item__info { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; align-items: flex-start; }
+.item__nome {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.selo {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+}
+.selo--ok { background: #e0f3ea; color: #146a43; }
+.selo--baixo { background: #fff0cf; color: #8a5600; }
+.selo--zerado { background: #fbe3df; color: #9a2d23; }
+
+/* Quantidade com ajuste rápido */
+.item__qtd {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  background: var(--fundo);
+  border-radius: 12px;
+}
+.item__numero {
+  min-width: 3ch;
+  text-align: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+.estoque .passo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--petroleo);
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.estoque .passo:hover:not(:disabled) { background: #e1f0ef; }
+.estoque .passo:active:not(:disabled) { transform: scale(0.92); }
+.estoque .passo:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.item__acoes { display: flex; flex-direction: column; gap: 0.15rem; }
+
+/* Estado vazio */
+.vazio {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--tinta-suave);
+  border: 2px dashed var(--linha);
+  border-radius: var(--raio);
+}
+.vazio p { margin: 0; }
+.vazio__titulo {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--tinta);
+  margin-bottom: 0.25rem !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .item { grid-template-columns: 1fr auto; }
+  .item__acoes { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
+  .resumo { width: 100%; }
+  .resumo div { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estoque * { transition: none !important; }
+}

@@ -1,0 +1,18 @@
+.nomes-container {
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.nomes-container input {
+  padding: 8px;
+  margin-right: 8px;
+}
+
+.nomes-container button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.nomes-container ul {
+  margin-top: 15px;
+}
